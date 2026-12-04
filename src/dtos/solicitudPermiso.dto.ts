@@ -22,6 +22,13 @@ export type SolicitudPermisoEmpleadoDto = {
   empresa: string | null;
 };
 
+export type SolicitudAprobadorDto = {
+  id: number;
+  codigo: string | null;
+  nombre: string;
+  apellido: string | null;
+};
+
 export type SolicitudPermisoDiaDto = {
   id: number;
   fecha: string;
@@ -41,6 +48,7 @@ export type SolicitudPermisoDto = {
   createdAt: Date | null;
   updatedAt: Date | null;
   empleado: SolicitudPermisoEmpleadoDto;
+  aprobadorSupervisor: SolicitudAprobadorDto | null;
   totalDias: number;
   primeraFecha: string | null;
   ultimaFecha: string | null;

@@ -81,6 +81,14 @@ function mapSolicitud(
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     empleado: empleadoDto(row.empleadoSolicitante),
+    aprobadorSupervisor: row.aprobadorSupervisor
+      ? {
+          id: row.aprobadorSupervisor.id,
+          codigo: row.aprobadorSupervisor.codigo,
+          nombre: row.aprobadorSupervisor.nombre,
+          apellido: row.aprobadorSupervisor.apellido,
+        }
+      : null,
     totalDias: resumen?._count._all ?? 0,
     primeraFecha: resumen?._min.fecha ?? null,
     ultimaFecha: resumen?._max.fecha ?? null,
@@ -350,11 +358,14 @@ export class SolicitudPermisoService {
     if (row.aprobacionSupervisor !== null) {
       throw new AppError("Esta solicitud ya fue decidida por supervisión", 409);
     }
+    const descripcion =
+      body.descripcion !== undefined ? cleanText(body.descripcion) : undefined;
     const updated = await SolicitudPermisoRepository.decidirSupervisor(
       row.id,
       supervisorId,
       body.aprobado,
-      cleanText(body.comentario)
+      cleanText(body.comentario),
+      descripcion
     );
     await this.notificarDecision(
       updated,

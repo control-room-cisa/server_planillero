@@ -18,8 +18,16 @@ const empleadoSelect = {
   },
 } satisfies Prisma.EmpleadoSelect;
 
+const aprobadorSelect = {
+  id: true,
+  codigo: true,
+  nombre: true,
+  apellido: true,
+} satisfies Prisma.EmpleadoSelect;
+
 const solicitudInclude = {
   empleadoSolicitante: { select: empleadoSelect },
+  aprobadorSupervisor: { select: aprobadorSelect },
 } satisfies Prisma.SolicitudPermisoInclude;
 
 export type SolicitudPermisoRow = Prisma.SolicitudPermisoGetPayload<{
@@ -248,7 +256,8 @@ export class SolicitudPermisoRepository {
     id: number,
     supervisorId: number,
     aprobado: boolean,
-    comentario: string | null
+    comentario: string | null,
+    descripcion?: string | null
   ) {
     return prisma.solicitudPermiso.update({
       where: { id },
@@ -259,6 +268,7 @@ export class SolicitudPermisoRepository {
         fechaAprobacionSupervisor: new Date(),
         updatedAt: new Date(),
         updatedBy: supervisorId,
+        ...(descripcion !== undefined ? { comentario: descripcion } : {}),
       },
       include: solicitudInclude,
     });
