@@ -158,6 +158,12 @@ export const decisionSolicitudSchema = z.object({
         .max(500, "El comentario no puede tener más de 500 caracteres")
         .optional()
         .nullable(),
+      /** Permite al supervisor ajustar la descripción de la solicitud al decidir. */
+      descripcion: z
+        .string()
+        .max(500, "La descripción no puede tener más de 500 caracteres")
+        .optional()
+        .nullable(),
     })
     .superRefine((value, ctx) => {
       if (!value.aprobado && !value.comentario?.trim()) {
